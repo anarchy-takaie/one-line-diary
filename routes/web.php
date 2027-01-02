@@ -24,4 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
     // 日記
     Route::get('/diaries', [DiaryController::class, 'index'])->name('diaries.index');
+    Route::post('/diaries', [DiaryController::class, 'store'])->name('diaries.store');
+    Route::get('/diaries/create', [DiaryController::class, 'create'])->name('diaries.create');
+    Route::get('/diaries/{diary}/edit', [DiaryController::class, 'edit'])->can('update', 'diary')->name('diaries.edit');
+    Route::put('/diaries/{diary}', [DiaryController::class, 'update'])->can('update', 'diary')->name('diaries.update');
 });
